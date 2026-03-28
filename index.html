@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nonioaey Payment - Blue Dream Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --soft-blue: #E0F2FE;
+            --ocean-blue: #0EA5E9;
+            --glass: rgba(255, 255, 255, 0.4);
+        }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: #0369a1; /* สีน้ำเงินเข้มแทนสีดำ */
+            overflow-x: hidden;
+        }
+
+        /* ฟองอากาศลอย */
+        .bubble {
+            position: fixed;
+            bottom: -50px;
+            background: rgba(186, 230, 253, 0.5);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: rise 10s infinite ease-in;
+            z-index: 0;
+        }
+        @keyframes rise {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            20% { opacity: 0.6; }
+            100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+        }
+
+        /* กรอบกระจก */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(12px);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(186, 230, 253, 0.3);
+        }
+
+        /* รูปทรงตกแต่ง */
+        .shape-star {
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            background: var(--ocean-blue);
+            width: 80px; height: 80px;
+        }
+        .shape-heart {
+            background: #BAE6FD;
+            width: 80px; height: 80px;
+            position: relative;
+            transform: rotate(-45deg);
+            border-radius: 10px;
+        }
+        .shape-heart::before, .shape-heart::after {
+            content: "";
+            width: 80px; height: 80px;
+            background: #BAE6FD;
+            border-radius: 50%;
+            position: absolute;
+        }
+        .shape-heart::before { top: -40px; left: 0; }
+        .shape-heart::after { left: 40px; top: 0; }
+
+        .char-frame {
+            border: 4px solid white;
+            box-shadow: 0 0 15px rgba(14, 165, 233, 0.2);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+        }
+
+        .btn-copy {
+            background: #0EA5E9;
+            color: white;
+            transition: all 0.3s;
+        }
+        .btn-copy:hover { transform: scale(1.05); filter: brightness(1.1); }
+
+        .highlight-box {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px dashed #0EA5E9;
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center py-10 px-4">
+    <div id="bubbles-container"></div>
+
+    <div id="toast" class="fixed top-8 z-50 bg-white border-2 border-sky-200 text-sky-600 px-8 py-2 rounded-full font-bold shadow-lg opacity-0 transition-all pointer-events-none">
+        คัดลอกแล้วจ้า 🫧
+    </div>
+
+    <div class="fixed top-20 left-10 opacity-20 animate-pulse"><div class="shape-star"></div></div>
+    <div class="fixed bottom-20 right-10 opacity-20 animate-bounce"><div class="shape-heart"></div></div>
+
+    <main class="max-w-6xl w-full relative z-10 flex flex-col md:flex-row gap-8 items-start">
+        
+        <div class="w-full md:w-[300px] flex flex-col gap-6">
+            <div class="glass-card p-6 text-center">
+                <div class="char-frame shape-star mx-auto mb-4">
+                    <img src="https://via.placeholder.com/80" class="w-full h-full object-cover">
+                </div>
+                <h2 class="text-xl font-bold text-sky-700">Nonioaey Shop</h2>
+                <p class="text-[10px] tracking-widest text-sky-400 font-bold uppercase">Payment Gateway</p>
+            </div>
+
+            <div class="glass-card p-6 border-l-8 border-sky-400">
+                <h3 class="font-bold text-sky-600 mb-2">📢 กฎของร้าน</h3>
+                <p class="text-sm leading-relaxed">
+                    อย่าลืม <span class="font-bold text-sky-500 underline">โน๊ตสลิป</span> นะคะ<br>
+                    ถ้าลืม.. โอนใหม่ <span class="bg-sky-100 px-2 rounded-md text-sky-600">0.1</span> น้า 🐬
+                </p>
+            </div>
+        </div>
+
+        <div class="w-full md:flex-1 glass-card p-8 flex flex-col items-center">
+            <div class="text-center mb-10">
+                <h1 class="text-4xl font-black text-sky-600 tracking-tighter uppercase">Payment Channel</h1>
+                <div class="h-1 w-24 bg-sky-300 mx-auto mt-2 rounded-full"></div>
+            </div>
+
+            <div class="w-full max-w-md space-y-4">
+                <div class="text-center mb-6">
+                    <p class="text-[10px] text-sky-400 font-bold uppercase tracking-widest">Account Name</p>
+                    <p class="text-2xl font-bold text-sky-700">ศศิกานต์ น้ำเขียว 🔋</p>
+                </div>
+
+                <div class="bg-white/60 p-4 rounded-3xl flex items-center justify-between shadow-sm border border-white">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-sky-500 rounded-2xl flex items-center justify-center text-white font-bold shadow-inner">K</div>
+                        <div>
+                            <p class="text-[10px] text-sky-400 font-bold uppercase">Kasikorn Bank</p>
+                            <p class="text-xl font-bold text-sky-800">131-1-45867-8</p>
+                        </div>
+                    </div>
+                    <button onclick="copyText('1311458678')" class="btn-copy px-5 py-2 rounded-2xl text-xs font-bold shadow-md">คัดลอก</button>
+                </div>
+
+                <div class="bg-white/60 p-4 rounded-3xl flex items-center justify-between shadow-sm border border-white">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-sky-400 rounded-2xl flex items-center justify-center text-white font-bold shadow-inner">W</div>
+                        <div>
+                            <p class="text-[10px] text-sky-400 font-bold uppercase">TrueMoney Wallet</p>
+                            <p class="text-xl font-bold text-sky-800">0826348896</p>
+                        </div>
+                    </div>
+                    <button onclick="copyText('0826348896')" class="btn-copy px-5 py-2 rounded-2xl text-xs font-bold shadow-md">คัดลอก</button>
+                </div>
+
+                <div class="mt-8 flex flex-col items-center">
+                    <div class="bg-white p-3 rounded-3xl shadow-lg border-2 border-sky-100">
+                        <img src="https://via.placeholder.com/150" class="w-32 h-32 rounded-xl">
+                    </div>
+                    <p class="text-[10px] text-sky-400 mt-2 font-bold uppercase tracking-widest">Scan to Pay</p>
+                </div>
+            </div>
+
+            <div class="w-full max-w-md mt-10 space-y-4">
+                <div class="highlight-box p-4 flex items-center justify-between">
+                    <p id="noteText" class="text-sm font-bold text-sky-600">โน๊ตสลิป: ซื้อขายกับFb:Nonioaey</p>
+                    <button onclick="copyText('ซื้อขายกับFb:Nonioaey')" class="text-sky-400 hover:text-sky-600 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                    </button>
+                </div>
+                <p class="text-center text-xs text-sky-400 font-medium">โอนแล้วส่งสลิปทิ้งไว้ในแชทได้เลยนะคะ</p>
+            </div>
+        </div>
+
+        <div class="w-full md:w-[300px] flex flex-col gap-6">
+            <div class="glass-card p-6 flex flex-col items-center">
+                <div class="char-frame shape-heart mb-6 mt-8">
+                    <img src="https://via.placeholder.com/100" class="w-full h-full object-cover transform rotate(45deg)">
+                </div>
+                <h3 class="font-bold text-sky-700 mb-4">Contact Me</h3>
+                <div class="w-full space-y-3">
+                    <a href="#" class="block w-full py-2 bg-sky-500/10 border border-sky-500/20 text-center rounded-xl text-xs font-bold hover:bg-sky-500 hover:text-white transition-all">FACEBOOK</a>
+                    <a href="#" class="block w-full py-2 bg-sky-500/10 border border-sky-500/20 text-center rounded-xl text-xs font-bold hover:bg-sky-500 hover:text-white transition-all">LINE OFFICIAL</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-20 opacity-30 text-[10px] font-bold tracking-[0.5em] uppercase">
+        © 2026 Nonioaey Studio • Blue Aero
+    </footer>
+
+    <script>
+        // สร้างฟองอากาศ
+        const container = document.getElementById('bubbles-container');
+        function createBubble() {
+            const b = document.createElement('div');
+            b.classList.add('bubble');
+            const size = Math.random() * 30 + 10 + 'px';
+            b.style.width = size;
+            b.style.height = size;
+            b.style.left = Math.random() * 100 + 'vw';
+            b.style.animationDuration = Math.random() * 5 + 5 + 's';
+            container.appendChild(b);
+            setTimeout(() => b.remove(), 10000);
+        }
+        setInterval(createBubble, 1000);
+
+        // คัดลอกข้อความ
+        function copyText(val) {
+            navigator.clipboard.writeText(val);
+            const toast = document.getElementById('toast');
+            toast.style.opacity = '1';
+            toast.style.transform = 'translateY(10px)';
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(0px)';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
